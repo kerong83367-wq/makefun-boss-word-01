@@ -21,4 +21,4 @@ checkEntry(LINE, LIMIT);
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// No trailing newline: entry.txt is exactly the one word, nothing else.
+// Deliberately no trailing newline: entry.txt holds only the one word itself, nothing extra.
