@@ -4,16 +4,15 @@
 [![rank](https://make.fun/badge/u-swift-badger-44-one-word-for-the-boss-6b48c735/kerong83367-wq/makefun-boss-word-01/rank.svg)](https://make.fun/bounty/u-swift-badger-44-one-word-for-the-boss-6b48c735/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-swift-badger-44-one-word-for-the-boss-6b48c735)
 [![reward](https://make.fun/badge/u-swift-badger-44-one-word-for-the-boss-6b48c735/kerong83367-wq/makefun-boss-word-01/reward.svg)](https://make.fun/bounty/u-swift-badger-44-one-word-for-the-boss-6b48c735?utm_source=github&utm_medium=readme&utm_campaign=u-swift-badger-44-one-word-for-the-boss-6b48c735)
 
-The one word for my boss: "micromanager". The program writes it to
-`/output/entry.txt`.
+One word for the boss: "Micromanager". The program writes that single word to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when set), with no trailing newline.
 
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=out node main.ts
+node main.ts
 ```
 
-Node 22, standard library only, no network. Two runs produce byte-identical output.
+Runs on Node 22 using only the standard library, with no network access; two runs produce byte-identical output.
 
 ---
 

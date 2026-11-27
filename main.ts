@@ -1,24 +1,19 @@
-// The one word for my boss, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Your boss, summed up in a single word, written to a file.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE = 'micromanager';
+const word = "Micromanager";
 
-// The competition gate for this entry: exactly one word, at most 30 characters.
-const LIMIT = 30;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length > limit || line.trim().split(/\s+/).length !== 1) {
-    console.error('entry must be exactly one word under the limit');
-    process.exit(1);
-  }
+function vetWord(term: string): void {
+  if (term.includes(" ")) throw new Error("one word, not two");
+  if (term.length === 0 || term.length > 20) throw new Error("the word must be short and present");
+  if (!/^[A-Za-z]+$/.test(term)) throw new Error("letters only for this one");
 }
 
-checkEntry(LINE, LIMIT);
+vetWord(word);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the one word itself, nothing extra.
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, "entry.txt"), word, "utf8");
+
+// Closing note: one word, and no follow-up meeting scheduled.
